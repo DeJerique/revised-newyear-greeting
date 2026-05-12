@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAPPY NEW YEAR 2024</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bilbo+Swash+Caps&family=Poppins:wght@800&display=swap">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Starfield -->
+    <div class="stars" id="stars"></div>
+
+    <div class="msg">Happy New Year From DeJerique ✨</div>
+
+    <div class="year">
+        <span class="first_year">
+            <span class="y1">2</span>
+            <span class="y2">0</span>
+            <span class="y3">2</span>
+        </span>
+        <span class="old">3
+            <div class="balloon-wrap">
+                <div class="ballon"></div>
+            </div>
+        </span>
+        <span class="y4 new">4</span>
+    </div>
+
+    <!-- Fireworks -->
+    <div class="firework" id="firework1">
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+    </div>
+    <div class="firework" id="firework2">
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+    </div>
+    <div class="firework" id="firework3">
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+        <div class="cracker"></div><div class="cracker"></div>
+    </div>
+
+    <script>
+        // Generate random stars
+        const starsEl = document.getElementById('stars');
+        for (let i = 0; i < 120; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            s.style.cssText = `
+                left: ${Math.random() * 100}%;
+                top:  ${Math.random() * 100}%;
+                --d:  ${(Math.random() * 3 + 1.5).toFixed(1)}s;
+                --delay: ${(Math.random() * 4).toFixed(1)}s;
+                --op: ${(Math.random() * 0.6 + 0.3).toFixed(2)};
+                width: ${Math.random() > 0.85 ? 3 : 2}px;
+                height: ${Math.random() > 0.85 ? 3 : 2}px;
+            `;
+            starsEl.appendChild(s);
+        }
+
+    </script>
+</body>
+</html>

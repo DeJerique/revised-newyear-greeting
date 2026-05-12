@@ -1,0 +1,232 @@
+*, *::after, *::before {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #000;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* ── Stars background ── */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle var(--d, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: var(--op, 0.8); }
+}
+
+/* ── Message ── */
+.msg {
+    width: 100%;
+    font-family: "Bilbo Swash Caps", cursive;
+    font-size: clamp(40px, 7vw, 100px);
+    font-weight: bolder;
+    color: #ff00c3;
+    text-align: center;
+    position: absolute;
+    top: 78%;
+    opacity: 0;
+    z-index: 10;
+    text-shadow: 0 0 20px #ff00c3, 0 0 40px #ff00c3aa;
+    animation: message 2s ease-in-out 6s forwards;
+}
+@keyframes message {
+    0%   { opacity: 0; top: 78%; }
+    100% { opacity: 1; top: 58%; }
+}
+
+/* ── Year container ── */
+.year {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    white-space: nowrap;
+}
+
+/* All direct children that are digit containers share the same font */
+.year > span,
+.year .first_year {
+    font-size: clamp(70px, 14vw, 160px);
+    font-weight: 800;
+    font-family: "Poppins", sans-serif;
+    letter-spacing: -4px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* ── Individual digit colours ── */
+.y1 { color: ghostwhite; animation: y1colorful 2s ease-in-out 5.7s forwards; }
+.y2 { color: ghostwhite; animation: y2colorful 2s ease-in-out 5.7s forwards; }
+.y3 { color: ghostwhite; animation: y3colorful 2s ease-in-out 5.7s forwards; }
+.y4 { color: ghostwhite; animation: y4colorful 2s ease-in-out 5.7s forwards; }
+
+@keyframes y1colorful { to { color: #4fc3f7; text-shadow: 0 0 20px #4fc3f7; } }
+@keyframes y2colorful { to { color: #ffb347; text-shadow: 0 0 20px #ffb347; } }
+@keyframes y3colorful { to { color: #ff4444; text-shadow: 0 0 20px #ff4444; } }
+@keyframes y4colorful { to { color: #69ff47; text-shadow: 0 0 20px #69ff47; } }
+
+/* ── Old digit flies up ── */
+.old {
+    color: ghostwhite;
+    display: inline-block;
+    position: relative;
+    animation: old_animation 1.5s ease-in 2s forwards;
+}
+@keyframes old_animation {
+    0%   { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-300px); }
+}
+
+/* ── New digit slides in (now a <span> so inline flow is correct) ── */
+.new {
+    display: inline-block;
+    position: relative;
+    opacity: 0;
+    font-size: clamp(70px, 14vw, 160px);
+    font-weight: 800;
+    font-family: "Poppins", sans-serif;
+    line-height: 1;
+    /* Pull left to overlap where the "3" was */
+    margin-left: calc(-1 * clamp(42px, 8.5vw, 98px));
+    transform: translateX(120px);
+    animation: new_animation 3s cubic-bezier(.4,0,.2,1) 2s forwards;
+}
+@keyframes new_animation {
+    0%   { opacity: 0; transform: translateX(120px); }
+    70%  { opacity: 1; transform: translateX(-6px); }
+    100% { opacity: 1; transform: translateX(0); color: #c084fc; text-shadow: 0 0 20px #c084fc; }
+}
+
+/* ── Balloon ──
+   Lives inside .old (the "3"), centred above it.
+   Flies up naturally with the "3" via old_animation — no extra animation needed. ── */
+.balloon-wrap {
+    position: absolute;
+    left: 50%;
+    top: calc(-1 * clamp(80px, 12vw, 140px));
+    transform: translateX(-50%);
+    z-index: 9;
+    pointer-events: none;
+}
+
+.ballon {
+    width: clamp(55px, 7vw, 90px);
+    height: clamp(70px, 9vw, 115px);
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ff6b6b, #cc0000);
+    position: relative;
+    box-shadow: inset -8px -8px 20px rgba(0,0,0,.3), 0 0 25px rgba(255,80,80,.5);
+}
+
+/* String */
+.ballon::after {
+    content: '';
+    width: 3px;
+    height: clamp(60px, 8vw, 100px);
+    background: linear-gradient(to bottom, #fff, #ccc);
+    position: absolute;
+    left: 50%;
+    margin-left: -1.5px;
+    bottom: calc(-1 * clamp(60px, 8vw, 100px));
+}
+
+/* Knot tip at bottom of balloon */
+.ballon::before {
+    content: '';
+    border-style: solid;
+    border-width: 0 8px 16px 8px;
+    border-color: transparent transparent #cc0000 transparent;
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    margin-left: -8px;
+}
+
+/* ── Fireworks ── */
+.firework {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 5;
+}
+#firework1 { left: 20%; top: 30%; }
+#firework2 { left: 75%; top: 55%; }
+#firework3 { left: 50%; top: 15%; }
+
+.cracker {
+    position: absolute;
+    width: 4px;
+    height: clamp(50px, 6vw, 90px);
+    transform-origin: 50% 100%;
+    overflow: hidden;
+    left: -2px;
+    top: calc(-1 * clamp(50px, 6vw, 90px));
+}
+.cracker::before {
+    content: '';
+    width: 100%;
+    background-color: gold;
+    height: 40px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    animation: fire 2s ease-in-out infinite;
+}
+#firework1 .cracker::before { background: linear-gradient(to top, gold, #ff6b6b); box-shadow: 0 0 6px gold; }
+#firework2 .cracker::before { background: linear-gradient(to top, #4fc3f7, #c084fc); box-shadow: 0 0 6px #4fc3f7; }
+#firework3 .cracker::before { background: linear-gradient(to top, #69ff47, #ffb347); box-shadow: 0 0 6px #69ff47; }
+
+@keyframes fire {
+    0%   { top: 100%; }
+    25%  { top: 50%; }
+    50%  { top: -25%; }
+    75%  { top: -50%; }
+    100% { top: -50%; }
+}
+
+.cracker:nth-child(1) { transform: rotate(0deg)   translateY(-15px); }
+.cracker:nth-child(2) { transform: rotate(45deg)  translateY(-15px); }
+.cracker:nth-child(3) { transform: rotate(90deg)  translateY(-15px); }
+.cracker:nth-child(4) { transform: rotate(135deg) translateY(-15px); }
+.cracker:nth-child(5) { transform: rotate(180deg) translateY(-15px); }
+.cracker:nth-child(6) { transform: rotate(225deg) translateY(-15px); }
+.cracker:nth-child(7) { transform: rotate(270deg) translateY(-15px); }
+.cracker:nth-child(8) { transform: rotate(315deg) translateY(-15px); }
+
+#firework2 .cracker::before { animation-delay: 0.4s; }
+#firework3 .cracker::before { animation-delay: 0.8s; }
+
+/* ── Glow pulse on year digits after colour change ── */
+.year > span { transition: text-shadow 0.5s ease; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+    .year > span,
+    .year .first_year { letter-spacing: -2px; }
+    #firework1 { left: 15%; top: 20%; }
+    #firework2 { left: 80%; top: 60%; }
+    #firework3 { left: 50%; top: 8%; }
+}
